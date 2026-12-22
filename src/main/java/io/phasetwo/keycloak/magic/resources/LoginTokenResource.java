@@ -111,7 +111,7 @@ public class LoginTokenResource extends AbstractAdminResource {
 
     // Build the notes map stored in Infinispan under the UUID key.
     String tokenId = UUID.randomUUID().toString();
-    long absoluteExpiry = Time.currentTime() + (long) req.getExpirationSeconds();
+    long absoluteExpiry = Time.currentTimeSeconds() + (long) req.getExpirationSeconds();
 
     Map<String, String> notes = new HashMap<>();
     notes.put(KEY_USER_ID, user.getId());
