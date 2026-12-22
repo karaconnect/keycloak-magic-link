@@ -115,10 +115,10 @@ public final class ActivationGateAuthenticator extends UsernamePasswordForm {
   private void maybeSendActivationEmail(
       AuthenticationFlowContext context, ActivationCriteria config, UserModel user) {
     String sentAt = context.getAuthenticationSession().getAuthNote(EMAIL_SENT_AT_NOTE);
-    int now = Time.currentTime();
+    long now = Time.currentTimeSeconds();
     if (sentAt != null) {
       try {
-        if (now - Integer.parseInt(sentAt) < config.getResendCooldownSeconds()) {
+        if (now - Long.parseLong(sentAt) < config.getResendCooldownSeconds()) {
           log.debugf("Skipping activation email to %s: resend cooldown active", user.getEmail());
           return;
         }
@@ -131,7 +131,7 @@ public final class ActivationGateAuthenticator extends UsernamePasswordForm {
     List<String> actions = config.emailActions(user);
     String link = ActivationEmail.buildLink(context, user, actions, lifespan);
     ActivationEmail.send(context, user, link, lifespan);
-    context.getAuthenticationSession().setAuthNote(EMAIL_SENT_AT_NOTE, Integer.toString(now));
+    context.getAuthenticationSession().setAuthNote(EMAIL_SENT_AT_NOTE, Long.toString(now));
 
     context
         .newEvent()

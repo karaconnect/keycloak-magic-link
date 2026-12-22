@@ -38,7 +38,7 @@ final class ActivationEmail {
         new ExecuteActionsActionToken(
             user.getId(),
             user.getEmail(),
-            Time.currentTime() + lifespanSecs,
+            (int) Time.currentTimeSeconds() + lifespanSecs,
             actions,
             authSession.getRedirectUri(),
             authSession.getClient().getClientId());

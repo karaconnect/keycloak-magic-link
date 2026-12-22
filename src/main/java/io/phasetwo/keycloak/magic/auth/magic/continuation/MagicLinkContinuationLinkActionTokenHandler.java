@@ -71,7 +71,8 @@ public class MagicLinkContinuationLinkActionTokenHandler
         Cookie cookie =
             session
                 .getContext()
-                .getRequestHeaders()
+                .getHttpRequest()
+                .getHttpHeaders()
                 .getCookies()
                 .get(MagicLinkConstants.AUTH_SESSION_ID);
 

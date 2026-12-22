@@ -38,7 +38,7 @@ public abstract class AbstractAdminResource {
   protected AbstractAdminResource(KeycloakSession session) {
     this.session = session;
     this.realm = session.getContext().getRealm();
-    this.headers = session.getContext().getRequestHeaders();
+    this.headers = session.getContext().getHttpRequest().getHttpHeaders();
     this.connection = session.getContext().getConnection();
   }
 
@@ -103,6 +103,6 @@ public abstract class AbstractAdminResource {
       throw new NotFoundException("Could not find client for authorization");
     }
 
-    return new AdminAuth(realm, authResult.getToken(), authResult.getUser(), client);
+    return new AdminAuth(realm, authResult.token(), authResult.user(), client);
   }
 }
