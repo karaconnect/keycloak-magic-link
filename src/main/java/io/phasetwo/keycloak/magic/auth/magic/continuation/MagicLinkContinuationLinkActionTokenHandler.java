@@ -65,7 +65,8 @@ public class MagicLinkContinuationLinkActionTokenHandler
         authenticationFlowSession.setAuthNote(SESSION_CONFIRMED, "true");
         // Set MLC_STATE to confirmed for polling endpoint
         authenticationFlowSession.setAuthNote(MLC_STATE, STATE_CONFIRMED);
-        log.debugf("[MLC] State set. SESSION_CONFIRMED=%s, MLC_STATE=%s",
+        log.debugf(
+            "[MLC] State set. SESSION_CONFIRMED=%s, MLC_STATE=%s",
             authenticationFlowSession.getAuthNote(SESSION_CONFIRMED),
             authenticationFlowSession.getAuthNote(MLC_STATE));
         Cookie cookie =
