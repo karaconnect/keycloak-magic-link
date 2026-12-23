@@ -138,7 +138,7 @@ public final class MagicLink {
         user.getEmail(), clientId, authSession.getParentSession().getId(), authSession.getTabId());
 
     String nonce = authSession.getClientNote(OIDCLoginProtocol.NONCE_PARAM);
-    int absoluteExpirationInSecs = Time.currentTime() + validityInSecs;
+    int absoluteExpirationInSecs = (int) Time.currentTimeSeconds() + validityInSecs;
     MagicLinkContinuationActionToken token =
         new MagicLinkContinuationActionToken(
             user.getId(),
@@ -227,7 +227,7 @@ public final class MagicLink {
       String responseMode) {
     // build the action token
     int validityInSecs = validity.orElse(60 * 60 * 24); // 1 day
-    int absoluteExpirationInSecs = Time.currentTime() + validityInSecs;
+    int absoluteExpirationInSecs = (int) Time.currentTimeSeconds() + validityInSecs;
     MagicLinkActionToken token =
         new MagicLinkActionToken(
             user.getId(),
